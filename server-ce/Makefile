@@ -28,6 +28,7 @@ refresh-cache-latest:
 build-base:
 	cp .dockerignore $(MONOREPO_ROOT)
 	docker build \
+	  --network=host \
 	  --build-arg BUILDKIT_INLINE_CACHE=1 \
 	  --progress=plain \
 	  --file Dockerfile-base \
@@ -42,6 +43,7 @@ build-base:
 build-community:
 	cp .dockerignore $(MONOREPO_ROOT)
 	docker build \
+	  --network=host \
 	  --build-arg BUILDKIT_INLINE_CACHE=1 \
 	  --progress=plain \
 	  --build-arg OVERLEAF_BASE_TAG \
